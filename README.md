@@ -24,7 +24,6 @@ var moritz = new Engineer
     Name      = "Moritz Waldau",
     Role      = "IT Consultant · .NET & Azure",
     Location  = "Munich, Germany",
-    Degree    = "B.Sc. Business Information Systems (dual study program)",
 
     Focus     = [".NET", "Azure", "Clean Architecture", "AI Agents"],
     Currently = "Owning the architecture of a .NET 4.8 → .NET 10 MAUI modernization",
@@ -122,12 +121,11 @@ agentic tooling as a first-class part of the development loop rather than an add
       <h3 align="center"><a href="https://github.com/Moritz1708/Portfolio">Portfolio</a></h3>
       <p align="center">
         <img src="https://img.shields.io/badge/Blazor-WebAssembly-512BD4?style=flat-square&logo=blazor&logoColor=white" alt="Blazor WebAssembly" />
-        <img src="https://img.shields.io/badge/PWA-offline--ready-0078D4?style=flat-square" alt="PWA" />
         <img src="https://img.shields.io/badge/Azure-Static_Web_Apps-0078D4?style=flat-square" alt="Azure Static Web Apps" />
       </p>
       <p>
-        My personal site — a <b>Blazor WebAssembly PWA on .NET 10</b> with a service worker for offline
-        use, built and deployed to Azure Static Web Apps through GitHub Actions.
+        My personal site — a <b>Blazor WebAssembly app on .NET 10</b>, built and deployed to Azure
+        Static Web Apps through GitHub Actions.
       </p>
       <p align="center">
         <a href="https://www.mw-software-solutions.de/"><img src="https://img.shields.io/badge/Open_live_site-512BD4?style=for-the-badge&logo=blazor&logoColor=white" alt="Open live site" /></a>
