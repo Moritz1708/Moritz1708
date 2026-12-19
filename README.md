@@ -3,14 +3,14 @@
 </p>
 
 <p align="center">
-  <a href="https://moritz1708.github.io/Portfolio/">
+  <a href="https://www.mw-software-solutions.de/">
     <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=500&size=20&pause=1200&color=512BD4&center=true&vCenter=true&width=640&lines=IT+consultant+for+.NET+and+Azure;Modernizing+legacy+systems+into+clean+architectures;Building+AI+agents+and+MCP+servers;Microservices+%C2%B7+DDD+%C2%B7+CQRS+%C2%B7+event-driven" alt="IT consultant for .NET and Azure · Modernizing legacy systems · Building AI agents and MCP servers" />
   </a>
 </p>
 
 <p align="center">
   <a href="https://www.linkedin.com/in/moritz-waldau-0a5778238/"><img src="https://img.shields.io/badge/LinkedIn-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" /></a>&nbsp;
-  <a href="https://moritz1708.github.io/Portfolio/"><img src="https://img.shields.io/badge/Portfolio-512BD4?style=for-the-badge&logo=blazor&logoColor=white" alt="Portfolio" /></a>&nbsp;
+  <a href="https://www.mw-software-solutions.de/"><img src="https://img.shields.io/badge/Portfolio-512BD4?style=for-the-badge&logo=blazor&logoColor=white" alt="Portfolio" /></a>&nbsp;
   <a href="mailto:moritzwaldau99@gmail.com"><img src="https://img.shields.io/badge/E--Mail-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="E-Mail" /></a>
 </p>
 
@@ -23,7 +23,7 @@ var moritz = new Engineer
 {
     Name      = "Moritz Waldau",
     Role      = "IT Consultant · .NET & Azure",
-    Location  = "Hannover, Germany",
+    Location  = "Munich, Germany",
     Degree    = "B.Sc. Business Information Systems (dual study program)",
 
     Focus     = [".NET", "Azure", "Clean Architecture", "AI Agents"],
@@ -106,7 +106,7 @@ agentic tooling as a first-class part of the development loop rather than an add
         <img src="https://img.shields.io/github/last-commit/Moritz1708/OrderSphere?style=flat-square&color=512BD4" alt="Last commit" />
       </p>
       <p>
-        A reference architecture for modern e-commerce systems: <b>eight microservices on .NET 10</b>,
+        A reference architecture for modern e-commerce systems: <b>ten microservices on .NET 10</b>,
         cut along Clean Architecture and DDD boundaries, CQRS over MediatR, and a <code>Result&lt;T&gt;</code>
         pattern throughout instead of exceptions.
       </p>
@@ -114,7 +114,7 @@ agentic tooling as a first-class part of the development loop rather than an add
         <li>Outbox/Inbox over <b>Azure Service Bus</b>, one PostgreSQL database per service</li>
         <li>YARP gateway with <b>BFF</b> and Auth0 OIDC, Redis <b>HybridCache</b></li>
         <li>AI advisory agent on <b>Azure OpenAI</b> with a custom <b>MCP server</b></li>
-        <li>CI with a <b>70 % coverage gate</b>, CodeQL, Gitleaks and Trivy</li>
+        <li>CI with <b>automated tests</b>, CodeQL, Gitleaks and Trivy</li>
         <li><b>.NET Aspire</b> locally, <b>azd / Bicep</b> to Azure Container Apps</li>
       </ul>
     </td>
@@ -123,16 +123,15 @@ agentic tooling as a first-class part of the development loop rather than an add
       <p align="center">
         <img src="https://img.shields.io/badge/Blazor-WebAssembly-512BD4?style=flat-square&logo=blazor&logoColor=white" alt="Blazor WebAssembly" />
         <img src="https://img.shields.io/badge/PWA-offline--ready-0078D4?style=flat-square" alt="PWA" />
-        <img src="https://img.shields.io/github/deployments/Moritz1708/Portfolio/github-pages?style=flat-square&label=pages&color=512BD4" alt="GitHub Pages" />
+        <img src="https://img.shields.io/badge/Azure-Static_Web_Apps-0078D4?style=flat-square" alt="Azure Static Web Apps" />
       </p>
       <p>
         My personal site — a <b>Blazor WebAssembly PWA on .NET 10</b> with a service worker for offline
-        use, built and deployed to GitHub Pages through GitHub Actions.
+        use, built and deployed to Azure Static Web Apps through GitHub Actions.
       </p>
       <p align="center">
-        <a href="https://moritz1708.github.io/Portfolio/"><img src="https://img.shields.io/badge/Open_live_site-512BD4?style=for-the-badge&logo=blazor&logoColor=white" alt="Open live site" /></a>
+        <a href="https://www.mw-software-solutions.de/"><img src="https://img.shields.io/badge/Open_live_site-512BD4?style=for-the-badge&logo=blazor&logoColor=white" alt="Open live site" /></a>
       </p>
-      <p><sub>Also on GitHub: <a href="https://github.com/MoritzWaldau/EmployeeManagementSystem">EmployeeManagementSystem</a> — a cloud-native .NET 9 app with Aspire, Docker and GitHub Actions on Azure Container Apps (on my second account <a href="https://github.com/MoritzWaldau">@MoritzWaldau</a>).</sub></p>
     </td>
   </tr>
 </table>
@@ -144,29 +143,35 @@ flowchart LR
     UI[Blazor WASM<br/>MudBlazor] --> GW[YARP Gateway + BFF<br/>Auth0 OIDC]
     GW --> CAT[Catalog]
     GW --> BAS[Basket]
+    GW --> PAR[Partners]
     GW --> ORD[Ordering]
     GW --> PAY[Payment]
     GW --> USR[UserProfile]
+    GW --> INV[Invoicing]
+    GW --> WHK[Webhooks]
     GW --> ADV[Advisory<br/>Azure OpenAI + MCP]
-    CAT --> DB[(PostgreSQL<br/>one per service)]
-    ORD --> DB
-    PAY --> DB
     CAT --> RD[(Redis<br/>HybridCache)]
-    BAS --> RD
+    ADV --> RD
     ORD -->|Outbox| SB{{Azure Service Bus}}
+    PAY -->|Outbox| SB
+    USR -->|Outbox| SB
     SB -->|Inbox| NOT[Notification]
-    SB --> WHK[Webhooks]
+    SB -->|Inbox| INV
+    SB -->|Inbox| WHK
+    SB -->|Inbox| ADV
 ```
+
+<p align="center"><sub>Each of the ten services has its own PostgreSQL database (left out of the diagram).</sub></p>
 
 <details>
   <summary><b>How a request flows through it</b> — click to expand</summary>
   <br/>
   <ol>
     <li>The <b>Blazor WASM</b> client never talks to a service directly — every call goes through the <b>YARP gateway</b>, which acts as a BFF and keeps the Auth0 OIDC session in a cookie, so no tokens live in the browser.</li>
-    <li>Each service owns its <b>domain</b>, its <b>application layer</b> (CQRS handlers over MediatR) and its <b>own PostgreSQL schema</b>. No shared database, no cross-service joins.</li>
+    <li>Each service owns its <b>domain</b>, its <b>application layer</b> (CQRS handlers over MediatR) and its <b>own PostgreSQL database</b>. No shared database, no cross-service joins.</li>
     <li>State changes other services care about are written to an <b>Outbox table in the same transaction</b> as the domain change, then relayed to Azure Service Bus. Consumers dedupe through an <b>Inbox</b>, so delivery is at-least-once but processing is effectively once.</li>
-    <li>Hot read paths (catalog, basket) sit behind <b>Redis HybridCache</b> — L1 in-process, L2 distributed, invalidated by the same events.</li>
-    <li>The <b>Advisory</b> service exposes the catalog to an Azure OpenAI agent through a custom <b>MCP server</b>, so the agent works against the same bounded context as the rest of the system.</li>
+    <li>Product detail reads in the catalog go through <b>HybridCache</b> — L1 in-process, L2 in Redis.</li>
+    <li>The <b>Advisory</b> service runs an Azure OpenAI agent that searches products, reads the cart and checks orders through a custom <b>MCP server</b>, which calls the services through the same API gateway.</li>
   </ol>
 </details>
 
